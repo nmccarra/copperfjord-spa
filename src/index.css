@@ -19,3 +19,30 @@ main {
   min-height: 24rem;
   border-radius: 0.5rem;
 }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
+.controls input,
+.controls select {
+  font: inherit;
+  padding: 0.25rem 0.5rem;
+}
+
+.controls-problem {
+  flex-basis: 100%;
+  margin: 0;
+  color: #b42318;
+}
