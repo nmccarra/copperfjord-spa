@@ -13,3 +13,9 @@ main {
   margin: 0 auto;
   padding: 1rem;
 }
+
+.sensor-map {
+  height: 70vh;
+  min-height: 24rem;
+  border-radius: 0.5rem;
+}
