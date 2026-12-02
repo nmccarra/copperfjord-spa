@@ -34,6 +34,19 @@ Open the URL Vite prints (usually [localhost:5173](http://localhost:5173)). The 
 
 CI runs lint, the format check, the type-check, the tests and the build on every pull request.
 
+## API types
+
+The API's types in [`src/api/schema.ts`](src/api/schema.ts) are generated from its OpenAPI spec, kept in [`openapi.json`](openapi.json). When the API changes, with it running:
+
+```sh
+npm run api:spec    # copy the spec from the API's /v3/api-docs
+npm run api:types   # regenerate src/api/schema.ts from it
+```
+
+Commit both. A type-check then shows anything in the app that no longer matches the API. Don't edit `schema.ts` by hand.
+
+[`src/api/client.ts`](src/api/client.ts) uses them, through openapi-fetch, to fetch the sensors and, for one metric and range, all four statistics: min, max, average and sum. The API returns one statistic per request, so the client makes four in parallel and merges them per sensor.
+
 ## Stack
 
 | Area         | Technology                           |
