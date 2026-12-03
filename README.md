@@ -32,6 +32,16 @@ npm run dev
 
 Open the URL Vite prints (usually [localhost:5173](http://localhost:5173)). The dev server forwards `/api` to the API, so the browser sees one origin and the API needs no CORS setup. To use an API elsewhere, set `COPPERFJORD_API_URL`, for example `COPPERFJORD_API_URL=http://localhost:9090 npm run dev`.
 
+### In Docker
+
+With only Docker installed, the easiest way is from the copperfjord repository, which builds this app from GitHub and runs it beside the API and Postgres:
+
+```sh
+SPRING_PROFILES_ACTIVE=fixtures docker compose --profile app up --build
+```
+
+The map is then at [localhost:3000](http://localhost:3000). The [`Dockerfile`](Dockerfile) builds the app with Node and serves `dist/` with nginx, which proxies `/api` to `COPPERFJORD_API_URL` (`http://app:8080` by default), as the dev server does.
+
 ## Scripts
 
 | Command             | Does                                                        |
