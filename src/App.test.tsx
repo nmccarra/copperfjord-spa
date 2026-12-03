@@ -16,13 +16,11 @@ const VALUES: Record<string, Record<string, Record<number, number>>> = {
     min: { 1: 2.1, 2: 3.4 },
     max: { 1: 12.6, 2: 13.7 },
     avg: { 1: 7.5, 2: 8.2 },
-    sum: { 1: 5040, 2: 5510.4 },
   },
   wind_speed: {
     min: { 1: 4 },
     max: { 1: 61.2 },
     avg: { 1: 22.3 },
-    sum: { 1: 14985.6 },
   },
 }
 const UNITS: Record<string, string> = { temperature: '°C', wind_speed: 'km/h' }
@@ -64,7 +62,6 @@ test("shows each sensor's statistics for the last 7 days", async () => {
   const eyreSquare = row('Eyre Square')
   expect(eyreSquare.getByText('2.1 °C')).toBeInTheDocument()
   expect(eyreSquare.getByText('12.6 °C')).toBeInTheDocument()
-  expect(eyreSquare.getByText('5,040 °C')).toBeInTheDocument()
   expect(eyreSquare.getByText('672')).toBeInTheDocument()
   // The averages label the markers on the map.
   expect(document.querySelector('.leaflet-tooltip-pane')).toHaveTextContent(
@@ -74,12 +71,11 @@ test("shows each sensor's statistics for the last 7 days", async () => {
     '8.2 °C',
   )
 
-  expect(queries).toHaveLength(4)
+  expect(queries).toHaveLength(3)
   expect(queries.map((query) => query.get('statistic')).sort()).toEqual([
     'avg',
     'max',
     'min',
-    'sum',
   ])
 })
 
@@ -97,7 +93,7 @@ test('changing the metric fetches and shows its statistics', async () => {
     row('Salthill Promenade').getByText('No readings in this range'),
   ).toBeInTheDocument()
   expect(
-    queries.slice(4).every((query) => query.get('metrics') === 'wind_speed'),
+    queries.slice(3).every((query) => query.get('metrics') === 'wind_speed'),
   ).toBe(true)
 })
 

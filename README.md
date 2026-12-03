@@ -10,7 +10,7 @@ It only reads from the API, so it needs no API key.
 
 - **From** and **To** pick whole days, in Irish time, up to 31 days. It opens on the last 7 days.
 - **Metric** picks temperature, humidity or wind speed.
-- Each marker is labelled with the sensor's average. Click it for the min, max, average, sum and number of readings. The table below the map lists the same for every sensor.
+- Each marker is labelled with the sensor's average. Click it for the min, max, average and number of readings. The table below the map lists the same for every sensor.
 - Changing the days or the metric updates both. A grey marker means the sensor has no readings in the range.
 
 The API measures ranges in hours, so a range is rejected if a clock change makes it shorter than a day or longer than 31 days: the spring clock-change day on its own (23 hours), or 31 days across the October change. The app explains these instead of sending them.
@@ -56,7 +56,7 @@ npm run api:types   # regenerate src/api/schema.ts from it
 
 Commit both. A type-check then shows anything in the app that no longer matches the API. Don't edit `schema.ts` by hand.
 
-[`src/api/client.ts`](src/api/client.ts) uses them, through openapi-fetch, to fetch the sensors and, for one metric and range, all four statistics: min, max, average and sum. The API returns one statistic per request, so the client makes four in parallel and merges them per sensor.
+[`src/api/client.ts`](src/api/client.ts) uses them, through openapi-fetch, to fetch the sensors and, for one metric and range, three statistics: min, max and average. The API returns one statistic per request, so the client makes three in parallel and merges them per sensor.
 
 ## Stack
 

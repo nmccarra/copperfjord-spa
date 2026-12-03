@@ -16,7 +16,7 @@ type Result =
   | { key: string; message: string }
 
 /**
- * All four statistics for the selected metric and range, refetched whenever either changes. A
+ * The min, max and average for the selected metric and range, refetched whenever either changes. A
  * newer selection cancels the request for the older one, so a slow response can't overwrite a
  * newer result. A range the API would reject isn't requested.
  */

@@ -22,7 +22,6 @@ export function StatisticsTable({
           <th scope="col">Min</th>
           <th scope="col">Max</th>
           <th scope="col">Average</th>
-          <th scope="col">Sum</th>
           <th scope="col">Readings</th>
         </tr>
       </thead>
@@ -37,11 +36,10 @@ export function StatisticsTable({
                   <td>{formatValue(values.min, values.unit)}</td>
                   <td>{formatValue(values.max, values.unit)}</td>
                   <td>{formatValue(values.avg, values.unit)}</td>
-                  <td>{formatValue(values.sum, values.unit)}</td>
                   <td>{formatCount(values.readings)}</td>
                 </>
               ) : (
-                <td colSpan={5}>No readings in this range</td>
+                <td colSpan={4}>No readings in this range</td>
               )}
             </tr>
           )

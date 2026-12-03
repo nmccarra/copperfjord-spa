@@ -6,8 +6,8 @@ type MetricsQuery = NonNullable<operations['query']['parameters']['query']>
 /** A metric the API reports, such as `temperature`. */
 export type Metric = MetricsQuery['metrics'][number]
 
-/** Every statistic the API computes, fetched together for one metric. */
-export const STATISTICS = ['min', 'max', 'avg', 'sum'] as const
+/** The statistics the app shows, fetched together for one metric. Sum isn't meaningful here. */
+export const STATISTICS = ['min', 'max', 'avg'] as const
 export type Statistic = (typeof STATISTICS)[number]
 
 export interface Sensor {
@@ -67,8 +67,8 @@ export async function fetchSensors(signal?: AbortSignal): Promise<Sensor[]> {
 }
 
 /**
- * Every statistic for one metric, per sensor with readings in the range. The API returns one
- * statistic per request, so the four are requested in parallel and merged.
+ * The min, max and average for one metric, per sensor with readings in the range. The API returns
+ * one statistic per request, so the three are requested in parallel and merged.
  */
 export async function fetchStatistics(
   { metric, from, to }: StatisticsQuery,
@@ -99,7 +99,6 @@ export async function fetchStatistics(
         min: Number.NaN,
         max: Number.NaN,
         avg: Number.NaN,
-        sum: Number.NaN,
       }
       entry[statistic] = value
       bySensor.set(sensorId, entry)

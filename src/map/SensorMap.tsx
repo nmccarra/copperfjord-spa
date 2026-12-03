@@ -59,8 +59,6 @@ export function SensorMap({ sensors, statistics }: SensorMapProps) {
                   <dd>{formatValue(values.max, values.unit)}</dd>
                   <dt>Average</dt>
                   <dd>{formatValue(values.avg, values.unit)}</dd>
-                  <dt>Sum</dt>
-                  <dd>{formatValue(values.sum, values.unit)}</dd>
                   <dt>Readings</dt>
                   <dd>{formatCount(values.readings)}</dd>
                 </dl>

@@ -55,7 +55,6 @@ describe('fetchStatistics', () => {
           min: [2.1, 3.4],
           max: [12.6, 13.7],
           avg: [7.5, 8.2],
-          sum: [5040, 5510.4],
         }
         const [first, second] = values[statistic ?? ''] ?? [0, 0]
         return HttpResponse.json({
@@ -86,7 +85,6 @@ describe('fetchStatistics', () => {
       'avg',
       'max',
       'min',
-      'sum',
     ])
     for (const query of requested) {
       expect(query.getAll('metrics')).toEqual(['temperature'])
@@ -99,7 +97,6 @@ describe('fetchStatistics', () => {
       min: 2.1,
       max: 12.6,
       avg: 7.5,
-      sum: 5040,
     })
     expect(statistics.get(2)?.max).toBe(13.7)
   })
