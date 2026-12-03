@@ -4,6 +4,17 @@ A single-page React and TypeScript app that shows a map of Galway with statistic
 
 It only reads from the API, so it needs no API key.
 
+![The map of Galway with each sensor's average temperature for the last 7 days, and a table of every statistic below it](docs/screenshot.png)
+
+## Using it
+
+- **From** and **To** pick whole days, in Irish time, up to 31 days. It opens on the last 7 days.
+- **Metric** picks temperature, humidity or wind speed.
+- Each marker is labelled with the sensor's average. Click it for the min, max, average, sum and number of readings. The table below the map lists the same for every sensor.
+- Changing the days or the metric updates both. A grey marker means the sensor has no readings in the range.
+
+The API measures ranges in hours, so a range is rejected if a clock change makes it shorter than a day or longer than 31 days: the spring clock-change day on its own (23 hours), or 31 days across the October change. The app explains these instead of sending them.
+
 ## Running locally
 
 You need Node 24 (see `.nvmrc`) and the copperfjord API running on `localhost:8080`. With demo data, from the copperfjord repository:
